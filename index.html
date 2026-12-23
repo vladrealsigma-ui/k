@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3301</title>
+    <style>
+        body {
+            background-color: #000000;
+            color: #e5e5e5;
+            font-family: "Times New Roman", Times, serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+        }
+        .container {
+            max-width: 600px;
+        }
+        .decoy {
+            width: 180px;
+            height: auto;
+            margin-bottom: 24px;
+            filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.15));
+        }
+        h1 {
+            font-size: 28px;
+            font-weight: normal;
+            letter-spacing: 1px;
+            margin: 0 0 12px 0;
+            color: #ffffff;
+        }
+        p {
+            font-size: 18px;
+            line-height: 1.5;
+            color: #cccccc;
+            margin: 0 0 28px 0;
+        }
+        .hint {
+            font-family: "Courier New", Courier, monospace;
+            font-size: 14px;
+            color: #555555;
+            letter-spacing: 3px;
+            user-select: all;
+        }
+        .signature {
+            margin-top: 40px;
+            font-size: 16px;
+            color: #777777;
+            letter-spacing: 4px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container" id="content">
+    <!-- Силуэт утки-приманки как на оригинальной картинке 2012 года -->
+    <svg class="decoy" viewBox="0 0 200 160" fill="none" xmlns="http://w3.org">
+        <path d="M135 28C122 28 112 38 112 51C112 57 114 62 118 66C106 72 86 74 64 74C45 74 28 66 20 56C16 74 22 98 42 114C62 130 98 134 128 124C152 116 164 98 162 80C160 66 150 58 148 52C156 51 168 49 176 44C166 40 156 38 152 37C149 31 143 28 135 28Z" fill="#1a1a1a" stroke="#444444" stroke-width="2"/>
+        <circle cx="138" cy="43" r="2.5" fill="#888888"/>
+    </svg>
+
+    <h1>Woops! Just decoys this way.</h1>
+    <p>Looks like you can't guess how to get the message out.</p>
+    
+    <!-- Твой шифр со сдвигом на 1 букву назад (тфкдуу -> секрет -> secret) -->
+    <div class="hint">/#тфкдуу</div>
+    
+    <div class="signature">3301</div>
+</div>
+
+<script>
+    function checkRoute() {
+        const hash = window.location.hash.toLowerCase();
+        const path = window.location.pathname.toLowerCase();
+
+        if (hash === '#secret' || path.endsWith('/secret')) {
+            document.getElementById('content').innerHTML = `
+                <h1 style="font-size: 26px; margin-bottom: 20px;">Поздравляю, ты прошёл проверку.</h1>
+                <p style="color: #999999; font-size: 16px;">Немногие доходят до конца. Ожидай дальнейших инструкций.</p>
+                <div class="signature">3301</div>
+            `;
+        }
+    }
+
+    checkRoute();
+    window.addEventListener('hashchange', checkRoute);
+</script>
+
+</body>
+</html>
